@@ -141,7 +141,7 @@ public class TimeSlotService {
             target.userIDs.add(userID);
 
             cardRef.update("timeSlots", currentTimeslots).get();
-            log.info("Add user with id: {} to timeslot {}", userID, target.time);
+            log.info("Add user with id: {} to timeslot {} at card {}", userID, target.time, cardID);
             return target;
         } catch (TimeSlotNotExistException |
                  CardNotExistException |
@@ -167,7 +167,7 @@ public class TimeSlotService {
             }
 
             cardRef.update("timeSlots", currentTimeslots).get();
-            log.info("Remove user with id: {} to timeslot {}", userID, target.time);
+            log.info("Remove user with id: {} to timeslot {} at card {}", userID, target.time, cardID);
             return target;
         } catch (TimeSlotNotExistException | CardNotExistException | UserNotExistException e) {
             throw e;
